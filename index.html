@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💕 A Special Question 💕</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 30%, #f48fb1 70%, #ec407a 100%);
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .hearts-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .floating-heart {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0.15;
+    animation: floatHeart linear infinite;
+  }
+
+  @keyframes floatHeart {
+    0% { transform: translateY(100vh) rotate(0deg) scale(1); opacity: 0; }
+    10% { opacity: 0.15; }
+    90% { opacity: 0.15; }
+    100% { transform: translateY(-10vh) rotate(360deg) scale(1.5); opacity: 0; }
+  }
+
+  .container {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+    padding: 20px;
+  }
+
+  .bear-emoji {
+    font-size: 80px;
+    animation: bounce 2s ease-in-out infinite;
+    margin-bottom: 10px;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .question {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(32px, 6vw, 56px);
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(180, 30, 70, 0.3);
+    margin-bottom: 15px;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    font-size: clamp(16px, 3vw, 22px);
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 40px;
+    font-weight: 600;
+  }
+
+  .buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    min-height: 120px;
+    position: relative;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #e91e63, #c2185b);
+    color: white;
+    border: none;
+    padding: 20px 60px;
+    font-size: clamp(22px, 4vw, 32px);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 8px 30px rgba(233, 30, 99, 0.4);
+    transition: all 0.3s ease;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  .btn-yes:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 40px rgba(233, 30, 99, 0.6);
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 30px rgba(233, 30, 99, 0.4); }
+    50% { box-shadow: 0 8px 40px rgba(233, 30, 99, 0.7); }
+  }
+
+  .btn-no {
+    background: rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.7);
+    border: 2px solid rgba(255,255,255,0.3);
+    padding: 10px 28px;
+    font-size: 14px;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    user-select: none;
+  }
+
+  /* Celebration overlay */
+  .celebration {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 100;
+    background: linear-gradient(135deg, #e91e63, #ff6090, #f50057);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.5s ease;
+  }
+
+  .celebration.active {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .love-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(40px, 8vw, 80px);
+    color: #fff;
+    text-shadow: 3px 3px 15px rgba(0,0,0,0.2);
+    animation: zoomIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  @keyframes zoomIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .love-sub {
+    font-size: clamp(18px, 4vw, 28px);
+    color: rgba(255,255,255,0.9);
+    margin-top: 20px;
+    animation: zoomIn 0.8s 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    text-align: center;
+  }
+
+  .big-heart {
+    font-size: clamp(80px, 15vw, 150px);
+    animation: heartBeat 1s ease-in-out infinite;
+    margin-bottom: 20px;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+    60% { transform: scale(1); }
+  }
+
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    z-index: 101;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .hint-text {
+    position: fixed;
+    bottom: 20px;
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    z-index: 10;
+    transition: opacity 0.3s;
+  }
+
+  .no-count {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="container" id="mainContainer">
+  <div class="bear-emoji">🧸</div>
+  <div class="question">Will You Be My Valentine?</div>
+  <div class="subtitle">💕 Dear Xueting 💕</div>
+  <div class="buttons">
+    <button class="btn-yes" id="btnYes">Yes! 💖</button>
+    <button class="btn-no" id="btnNo">No 😢</button>
+  </div>
+</div>
+
+<div class="no-count" id="noCount"></div>
+<div class="hint-text" id="hint"></div>
+
+<div class="celebration" id="celebration">
+  <div class="big-heart">💖</div>
+  <div class="love-text">I Love You, Xueting!</div>
+  <div class="love-sub">Happy Valentine's Day! 🌹<br>Forever & Always ♾️</div>
+</div>
+
+<script>
+  // Floating background hearts
+  const bgContainer = document.getElementById('heartsBg');
+  const heartEmojis = ['💕','💗','💖','💘','💝','❤️','🩷','🤍'];
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement('div');
+    h.className = 'floating-heart';
+    h.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.fontSize = (15 + Math.random() * 20) + 'px';
+    h.style.animationDuration = (6 + Math.random() * 8) + 's';
+    h.style.animationDelay = (Math.random() * 10) + 's';
+    bgContainer.appendChild(h);
+  }
+
+  // No button escape logic
+  const btnNo = document.getElementById('btnNo');
+  const btnYes = document.getElementById('btnYes');
+  const hint = document.getElementById('hint');
+  const noCountEl = document.getElementById('noCount');
+  let escapeCount = 0;
+
+  const messages = [
+    "嗯？再想想？🤔",
+    "你确定吗？😭",
+    "不要这样嘛～💔",
+    "人家会伤心的 🥺",
+    "再给个机会嘛 🙏",
+    "我不接受这个答案！😤",
+    "哼！才不让你点到！",
+    "你追不到我的～ 😝",
+    "就不让你点！哈哈！",
+    "投降吧，点 Yes！💖"
+  ];
+
+  function escapeNoBtn(e) {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const btnW = btnNo.offsetWidth;
+    const btnH = btnNo.offsetHeight;
+    const safeW = vw - btnW - 20;
+    const safeH = vh - btnH - 20;
+
+    let newX, newY;
+    let attempts = 0;
+    do {
+      newX = 20 + Math.random() * safeW;
+      newY = 20 + Math.random() * safeH;
+      attempts++;
+    } while (
+      attempts < 30 &&
+      Math.abs(newX - (vw / 2)) < 100 &&
+      Math.abs(newY - (vh / 2)) < 100
+    );
+
+    btnNo.style.position = 'fixed';
+    btnNo.style.left = newX + 'px';
+    btnNo.style.top = newY + 'px';
+    btnNo.style.zIndex = '50';
+
+    escapeCount++;
+
+    if (escapeCount <= messages.length) {
+      hint.textContent = messages[escapeCount - 1];
+      hint.style.opacity = '1';
+    }
+
+    noCountEl.style.opacity = '1';
+    noCountEl.textContent = `No 被躲开了 ${escapeCount} 次 😂`;
+
+    // Make Yes button bigger each time
+    const scale = 1 + escapeCount * 0.08;
+    btnYes.style.transform = `scale(${Math.min(scale, 2)})`;
+  }
+
+  // Mouse hover
+  btnNo.addEventListener('mouseenter', escapeNoBtn);
+  // Touch support
+  btnNo.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    escapeNoBtn(e);
+  }, { passive: false });
+
+  // Yes button click -> celebration
+  btnYes.addEventListener('click', function() {
+    document.getElementById('mainContainer').style.display = 'none';
+    hint.style.display = 'none';
+    noCountEl.style.display = 'none';
+    btnNo.style.display = 'none';
+    document.getElementById('celebration').classList.add('active');
+    launchConfetti();
+    launchHeartBurst();
+  });
+
+  function launchConfetti() {
+    const colors = ['#e91e63','#ff4081','#f50057','#ff80ab','#fff','#ffeb3b','#ff5722','#9c27b0'];
+    const shapes = ['❤️','💖','💕','🩷','✨','🌟','💗','🎉'];
+    for (let i = 0; i < 80; i++) {
+      setTimeout(() => {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+        c.style.left = Math.random() * 100 + '%';
+        c.style.fontSize = (12 + Math.random() * 20) + 'px';
+        c.style.animationDuration = (2 + Math.random() * 3) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 5000);
+      }, i * 50);
+    }
+  }
+
+  function launchHeartBurst() {
+    setInterval(() => {
+      for (let i = 0; i < 3; i++) {
+        const h = document.createElement('div');
+        h.className = 'confetti';
+        h.textContent = ['💖','💕','💗','❤️','🩷'][Math.floor(Math.random() * 5)];
+        h.style.left = Math.random() * 100 + '%';
+        h.style.fontSize = (16 + Math.random() * 24) + 'px';
+        h.style.animationDuration = (3 + Math.random() * 4) + 's';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 7000);
+      }
+    }, 800);
+  }
+</script>
+</body>
+</html>
