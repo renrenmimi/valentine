@@ -1,4 +1,4 @@
-# A Special Question 💕
+# A Special Question
 
 **▶ [Open it](https://renrenmimi.github.io/valentine/)** — runs in your browser, nothing to install.
 
