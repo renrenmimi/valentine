@@ -9,4 +9,4 @@ lets you click it. The other has other plans.
 
 ## Tech
 
-Single-file HTML5 page. No build step, no dependencies.
+One `index.html` file.
